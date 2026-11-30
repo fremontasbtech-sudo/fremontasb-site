@@ -332,6 +332,10 @@ function TypeBadge({ type }) {
   )
 }
 
+// Older items taken off Latest News by hand (Abir 2026-11-30): nothing dated before this day
+// shows, except pinned announcements. A one-off cleanup, not a standing age limit.
+const NEWS_HIDE_BEFORE = new Date(2026, 9, 31) // Oct 31 2026
+
 /**
  * Latest News feed - blends, freshest first:
  *  - Written announcements from the news Google Sheet, but ONLY when one is connected
@@ -520,6 +524,7 @@ function buildNews(newsRows, source, videos, albums, eventsRecent = [], curatedE
   let others = 0
   return ranked
     .filter((it) => {
+      if (!it.pinned && it.when < NEWS_HIDE_BEFORE) return false
       if (it.type === 'Fremont TV') { if (fremontTVShown) return false; fremontTVShown = true }
       if (it.seniorNight) return seasonOf(it.when) === thisSeason
       if (dayKey(it.when) < oldestSenior) return false
