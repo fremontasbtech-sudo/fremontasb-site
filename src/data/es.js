@@ -548,12 +548,6 @@ export const ES = {
   'Loading spirit points…': 'Cargando puntos de espíritu…',
   'Nothing is on the ASB calendar for the next 30 days yet.': 'Todavía no hay nada en el calendario de ASB para los próximos 30 días.',
   'Next on the calendar': 'Lo próximo en el calendario',
-  'Game dates': 'Fechas de partidos',
-  'Every team’s schedule is on the Fremont Athletics website and in the Sports tab of the Firebird Hub app.':
-    'El calendario de cada equipo está en el sitio web de Fremont Athletics y en la pestaña de Deportes de la app Firebird Hub.',
-  'Schedules and scores for every team': 'Calendarios y resultados de todos los equipos',
-  'Firebird Hub sports': 'Deportes en Firebird Hub',
-  'Game times in the Fremont ASB app': 'Horarios de partidos en la app de Fremont ASB',
   'No school': 'Sin clases',
   "Show more events": "Ver más eventos",
   "Show fewer events": "Ver menos eventos",

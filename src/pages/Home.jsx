@@ -8,9 +8,8 @@ import { useSheetData, isTrue } from '../data/useSheetData'
 import { useSpiritPoints } from '../data/useSpiritPoints'
 import { useYouTube } from '../data/useYouTube'
 import { useFlickr } from '../data/useFlickr'
-import { sheets, embeds, school, links } from '../data/sources'
+import { sheets, embeds, school } from '../data/sources'
 import { useLang } from '../i18n'
-import { trackOutbound } from '../lib/analytics'
 import spiritPointsJson from '../data/spiritPoints.json'
 import newsJson from '../data/news.json'
 import mediaOverlay from '../data/media.json'
@@ -276,10 +275,8 @@ function LatestNews({ eventsRecent = [], eventsUpcoming = [], eventsAll = [], ev
               </button>
             )}
             {!eventsLoading && eventsUpcoming.length === 0 && <UpcomingEmpty next={eventsNextLater} />}
-            {/* A short list (or none) leaves room, so it also shows the next thing after the
-                30 days and says where game dates live. */}
+            {/* A short list leaves room, so it also shows the next thing after the 30 days. */}
             {!eventsLoading && eventsUpcoming.length > 0 && eventsUpcoming.length < 3 && <NextLater next={eventsNextLater} />}
-            {!eventsLoading && eventsUpcoming.length < 3 && <GameDates />}
           </div>
         </div>
 
@@ -533,8 +530,7 @@ function buildNews(newsRows, source, videos, albums, eventsRecent = [], curatedE
 }
 
 // Upcoming Events with nothing in the next 30 days: a calm note (not a tinted box), the next
-// thing we know about after that, and where to find game dates, so the column never looks
-// abandoned. Game times live on the athletics site and in the app's Sports tab.
+// thing we know about after that, so the column never looks abandoned.
 function UpcomingEmpty({ next }) {
   return (
     <div className="border-t border-rule pt-6">
@@ -554,33 +550,6 @@ function NextLater({ next }) {
         <li><NewsItem item={next} /></li>
       </ol>
     </>
-  )
-}
-
-function GameDates() {
-  const gameLinks = [
-    { href: links.athletics, label: 'Fremont Athletics', note: 'Schedules and scores for every team' },
-    { href: links.appSports, label: 'Firebird Hub sports', note: 'Game times in the Fremont ASB app' },
-  ]
-  return (
-    <div>
-      <p className="eyebrow mt-10">Game dates</p>
-      <p className="mt-2 text-sm leading-relaxed text-body">Every team&rsquo;s schedule is on the Fremont Athletics website and in the Sports tab of the Firebird Hub app.</p>
-      <ul className="mt-4 border-t border-rule">
-        {gameLinks.map((l) => (
-          <li key={l.href} className="border-b border-rule">
-            <a href={l.href} target="_blank" rel="noopener noreferrer" onClick={trackOutbound(l.label, l.href)}
-              className="group flex min-h-[44px] items-center justify-between gap-4 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
-              <span>
-                <span className="block font-display text-lg font-bold text-ink transition-colors group-hover:text-brand">{l.label}</span>
-                <span className="block text-sm text-body">{l.note}</span>
-              </span>
-              <Arrow />
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
   )
 }
 
