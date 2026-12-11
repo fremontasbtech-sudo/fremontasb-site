@@ -22,9 +22,10 @@ const WEBSITE = [
   'School Store and Contact links',
 ]
 const APP = [
-  { t: 'Club form submissions', d: 'Submit club forms in the app.' },
-  { t: 'Spirit points tracking', d: 'Points are tracked and updated automatically.' },
-  { t: 'Bell schedules', d: 'Today’s bell schedule.' },
+  { t: 'Clubs', d: 'Search the club list and find a club that fits you.' },
+  { t: 'Spirit points', d: 'See which class is winning, updated through the year.' },
+  { t: 'Bell schedules', d: 'Today’s bell schedule, with a live countdown to the next bell.' },
+  { t: 'Game reminders', d: 'Set a reminder for any home game or event.' },
 ]
 
 export default function DownloadApp() {
@@ -35,7 +36,7 @@ export default function DownloadApp() {
       <PageHero
         title="Download the App"
         eyebrow="In development"
-        subtext="The Fremont ASB app is being built by ASB Tech. It will handle the parts of ASB that need a sign-in, like club forms, spirit points, and bell schedules."
+        subtext="The Fremont ASB app is being built by ASB Tech. Firebird Hub puts the bell schedule, events, sports, spirit points and clubs on your phone, with reminders for games and events."
       />
 
       <section className="section-space">
@@ -56,7 +57,7 @@ export default function DownloadApp() {
                 </ul>
                 <p className="mt-5 text-sm leading-relaxed text-body">
                   {anyLive
-                    ? 'Sign in with Google after installing.'
+                    ? 'No sign-in needed. Open the app and it is ready.'
                     : 'Download links will be added here when the app is released. Until then, you can still use everything listed under the website.'}
                 </p>
               </div>
@@ -66,7 +67,7 @@ export default function DownloadApp() {
             <div className="lg:col-span-7">
               <p className="eyebrow">Website vs. app</p>
               <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">
-                The website is for reading information, and the app is for things you need to sign in for.
+                The website has everything about ASB, and the app keeps your school day in your pocket.
               </h2>
               <div className="rule-accent-left" />
 
