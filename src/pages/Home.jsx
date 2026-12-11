@@ -396,7 +396,14 @@ function buildNews(newsRows, source, videos, albums, eventsRecent = [], curatedE
   const sportNames = [...new Set([...eventsRecent, ...finishedGames].map((g) => g.sport).filter(Boolean))]
   // Same game: the titles match, or the album is from the game's day and names its exact sport,
   // e.g. "Homecoming Football Game" on Oct 9 is the Oct 9 "Football vs Jefferson" game.
+  // An album only belongs to a game when its photos were taken near the game date, so a past
+  // year's album with the same name ("Bell Game", photos from 2024) never links to this year's
+  // game (Abir 2026-12-11). al.date is the photos' capture day (api/_flickr.js).
+  const ALBUM_GAME_DAYS = 30
+  const albumNearGame = (al, g) => !al.date || !g.date ||
+    Math.abs(new Date(`${al.date}T12:00:00`) - new Date(`${g.date}T12:00:00`)) <= ALBUM_GAME_DAYS * 86400000
   const albumIsGame = (al, g, gi) => {
+    if (!albumNearGame(al, g)) return false
     const ai = normGame(al.title)
     if (ai && gi.length >= 6 && (ai === gi || ai.includes(gi) || (ai.length >= 6 && gi.includes(ai)))) return true
     if (al.date && al.date === g.date && namesSport(al.title, g.sport, sportNames)) return true
