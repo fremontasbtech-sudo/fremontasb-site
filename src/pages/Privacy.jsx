@@ -57,14 +57,14 @@ export default function Privacy() {
             In the Firebird Hub app for iPhone, Ask Felipe doesn&rsquo;t use AI, and nothing is sent to Gemini or any other
             AI service. Questions it can&rsquo;t answer on your phone go to the app&rsquo;s server, which answers them from
             the same school information: events, games, clubs, announcements, spirit points and the bell schedule. We send
-            your question, your last few messages in that chat, and the language you picked, and the server doesn&rsquo;t
-            keep them.
+            your question, your last few messages in that chat, the language you picked and, for a question about your
+            assignments, the matching assignments. The server uses them only to answer, and doesn&rsquo;t keep or count them.
           </p>
           <p>
             Answers to general questions, like when the fall play is or when a club meets, are kept on the app&rsquo;s server for up to 6 hours, so other students who ask the same thing get the answer faster. They are kept without your earlier messages, without your assignments and without anything that says who asked. Answers to questions about your assignments, or to follow-ups on earlier messages, are never kept.
           </p>
           <p>
-            To keep Felipe working for everyone, the server also counts how many questions each copy of the app, each browser and each network asks in a day. It keeps those counts under a scrambled code instead of your network address, and they are deleted after about a day.
+            To keep Felipe working for everyone, the server also counts how many questions each browser and each network asks in a day. It keeps those counts under a scrambled code instead of your network address, and they are deleted after about a day.
           </p>
           <p>
             We don&rsquo;t save your questions or your assignments, and no one at ASB reads them. When a question goes to Gemini, Google handles it under its Gemini API terms and may use it to improve its services. Please don&rsquo;t type private information, like passwords, grades or other students&rsquo; details, into Ask Felipe.
