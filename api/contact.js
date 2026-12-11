@@ -36,7 +36,7 @@ export function validateContact(body) {
   return errors.length ? { errors } : { name, email: email.toLowerCase(), message }
 }
 
-const APP_ORIGINS = ['https://firebirdhub.vercel.app', 'https://app.fremontasb.org']
+const APP_ORIGINS = ['https://firebirdhub.vercel.app', 'https://app.fremontasb.org', 'capacitor://localhost'] // last one: the iOS app
 const appOrigin = (o) =>
   !!o && (APP_ORIGINS.includes(o) || /^https:\/\/app-[a-z0-9-]+-fremont-asb-tech\.vercel\.app$/.test(o) || /^http:\/\/localhost:\d+$/.test(o))
 
