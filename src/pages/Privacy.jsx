@@ -70,12 +70,21 @@ export default function Privacy() {
             We don&rsquo;t save your questions or your assignments, and no one at ASB reads them. When a question goes to Gemini, Google handles it under its Gemini API terms and may use it to improve its services. Please don&rsquo;t type private information, like passwords, grades or other students&rsquo; details, into Ask Felipe.
           </p>
 
-          <h2 className="font-display text-xl font-extrabold tracking-tight text-ink">Your Schoology calendar in the Firebird Hub app</h2>
+          <h2 className="font-display text-xl font-extrabold tracking-tight text-ink">Your Schoology grades and assignments in the Firebird Hub app</h2>
           <p>
-            If you choose to, you can paste your personal Schoology calendar link into the app to see your upcoming
-            assignments. The app sends that link to its own server only to fetch your calendar, and the server doesn&rsquo;t
-            save or log it. The link and your assignment list are kept only on your device, and you can remove them any
-            time with Disconnect.
+            If you choose to, you can sign in with Schoology in the app (on the website version). Schoology asks you to
+            approve Firebird Hub, and you can say no. Once you approve, the app&rsquo;s server reads your classes,
+            assignments and grades from Schoology each time you open the app, only to show them to you. Your Schoology
+            sign-in is locked with a key only our server has and kept on your device; the server doesn&rsquo;t save your
+            grades, assignments or sign-in, and doesn&rsquo;t log them. What-if grades and the final exam calculator run
+            on your device and aren&rsquo;t saved. Signing out removes it all from your device, and you can also remove
+            Firebird Hub&rsquo;s access in Schoology&rsquo;s settings. Grades are never sent to Ask Felipe.
+          </p>
+          <p>
+            Instead of signing in, you can paste your personal Schoology calendar link into the app to see your upcoming
+            assignments (no grades). The app sends that link to its own server only to fetch your calendar, and the server
+            doesn&rsquo;t save or log it. The link and your assignment list are kept only on your device, and you can remove
+            them any time with Disconnect.
           </p>
 
           <h2 className="font-display text-xl font-extrabold tracking-tight text-ink">Weather, reminders and slides in the app</h2>
