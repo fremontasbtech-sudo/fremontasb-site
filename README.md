@@ -58,8 +58,8 @@ so a long paragraph shows up as, for example, "Astrophysics Club."
 Home reads the same Google Sheet the Firebird Hub app uses, so the website and app never drift.
 It surfaces two things:
 
-- Events: rows on the Events tab flagged `featured = YES` (ASB highlights the row; an Apps Script
-  turns the highlight into YES). Shows all featured events in the next 3 weeks.
+- Events: every row on the Events tab whose date is coming up, unless its `hide` column is marked.
+  `featured` only adds emphasis.
 - Games: rows on the Sports tab flagged `push = y` in column A (type `y` in a game's first cell),
   OR any game marked as a senior night. Rules:
   - Only the soonest upcoming game per sport shows at a time (one football, one volleyball, and so
@@ -121,7 +121,7 @@ Content is pulled at runtime through two layers:
    - `api/youtube.js` + `api/_feed.js`: newest FremontTV videos from the YouTube channel RSS.
    - `api/flickr.js` + `api/_flickr.js`: ASB Flickr albums (needs a read-only Flickr key).
    - `api/announcements.js` + `api/_announcements.js`: parses the monthly announcement tabs.
-   - `api/events.js` + `api/_events.js`: featured events + pinned/senior-night games, and it merges
+   - `api/events.js` + `api/_events.js`: upcoming events + pinned/senior-night games, and it merges
      final scores from the FHS athletics results feed.
    - `api/_llm.js`: the shared title cleaner used by announcements and Flickr (see below).
    Each `/api/*` route is mirrored by a dev-only route in `vite.config.js`, so localhost behaves
