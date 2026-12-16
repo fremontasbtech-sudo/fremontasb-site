@@ -1,6 +1,8 @@
 # Homecoming Court Nominations — Deploy + Test Runbook
 
-Do every step signed in as **amehta251@student.fuhsd.org** (the school account). Budget: ~45 minutes including tests.
+> **Superseded, kept for history.** FUHSD blocks school accounts from running this kind of script, so the 2026 nominations ran on the site itself (Sign in with Google, `api/nominate.js`) with a script on the ASB Tech Google account. See `src/data/sources.js` for the live setup.
+
+Do every step signed in as **the school account**. Budget: ~45 minutes including tests.
 
 ## 1. Why this is fraud-proof
 
@@ -8,13 +10,13 @@ There is no email box anywhere — nothing a student types is trusted as identit
 
 ## 2. Before you start
 
-The Sheet **must be owned by the school account** (amehta251@student.fuhsd.org or another @fuhsd.org account). If it's owned by the personal Gmail, the "Anyone within <your district>" option won't exist and `Session.getActiveUser()` comes back empty for everyone.
+The Sheet **must be owned by the school account** (an @fuhsd.org account). If it's owned by the personal Gmail, the "Anyone within <your district>" option won't exist and `Session.getActiveUser()` comes back empty for everyone.
 
 1. Open the nominations Sheet → **Share** (top right) → look at who is marked **Owner**.
 2. Owner is a fuhsd.org account → skip to section 3.
 3. Owner is the personal Gmail → copy it into the school account:
-   1. **Still signed in as the personal Gmail:** open the old Sheet → **Share** → add `amehta251@student.fuhsd.org` as **Viewer** (Viewer is enough) → **Send**. Without this, the school account gets "You need access" in the next step.
-   2. Sign in as amehta251@student.fuhsd.org (use the account chooser, or an Incognito window to be sure).
+   1. **Still signed in as the personal Gmail:** open the old Sheet → **Share** → add `the school account` as **Viewer** (Viewer is enough) → **Send**. Without this, the school account gets "You need access" in the next step.
+   2. Sign in as the school account (use the account chooser, or an Incognito window to be sure).
    3. Open the old Sheet → **File → Make a copy** → name it `Homecoming Nominations` → **Make a copy**.
    4. The copy is now owned by the school account. Note its URL — this is THE Sheet from now on. Don't use the old one again.
    5. **Make a copy also copies the OLD bound Apps Script project.** In section 3 you will overwrite `Code.gs` and add `Index`; any other file in that project's Files list (extra `.gs` or `.html`) must be deleted (hover it → **⋮ → Delete**) so no old `doGet`/`doPost` survives to collide with the new code.
@@ -34,7 +36,7 @@ The Sheet **must be owned by the school account** (amehta251@student.fuhsd.org o
 4. The Files list must now contain only `Code.gs` and `Index.html`. Delete anything else (see section 2, step 3.v).
 5. **Ctrl/Cmd+S** to save both files. Fix any red error markers before continuing (usually a partial paste).
 6. First run (authorize once): in the toolbar pick `getState` in the function dropdown → **Run**.
-   - A dialog says "Authorization required" → **Review permissions** → pick amehta251@student.fuhsd.org.
+   - A dialog says "Authorization required" → **Review permissions** → pick the school account.
    - You may see "Google hasn't verified this app" → **Advanced → Go to Homecoming Nominations (unsafe)**. It's your own script; this is normal.
    - It asks to see/edit your Google Sheets spreadsheets and "See your primary Google Account email address" → **Allow**. (No "external service" permission — the script never calls anything outside Google.)
    - This is YOU (the owner) authorizing the script to write to YOUR sheet. Students never see any of this — the script runs as you.
@@ -51,7 +53,7 @@ The Sheet **must be owned by the school account** (amehta251@student.fuhsd.org o
 
 1. Top right **Deploy → New deployment**.
 2. Click the gear next to "Select type" → **Web app**.
-3. Description: `FUHSD page`. Execute as: **Me (amehta251@student.fuhsd.org)**. Who has access: **Anyone within <your district>** — Google shows the district's full name here (e.g. "Anyone within Fremont Union High School District"), so don't panic if the word FUHSD isn't literally on screen; pick the option that names the district. If there is NO district-named option at all (only Only myself / Anyone with Google account / Anyone), the Sheet/script is not in the school account — go back to section 2.
+3. Description: `FUHSD page`. Execute as: **Me (the school account)**. Who has access: **Anyone within <your district>** — Google shows the district's full name here (e.g. "Anyone within Fremont Union High School District"), so don't panic if the word FUHSD isn't literally on screen; pick the option that names the district. If there is NO district-named option at all (only Only myself / Anyone with Google account / Anyone), the Sheet/script is not in the school account — go back to section 2.
 4. **Deploy** → **Copy** the Web app URL. It ends in `/exec`. Save it as `homecomingNominationsPage`.
 
 **Deployment B — the public config feed the website reads**

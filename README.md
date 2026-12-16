@@ -17,7 +17,7 @@ and the site updates on its own, usually within a few minutes. No redeploy neede
 
 | What | Where you edit it | Shows up on |
 |---|---|---|
-| Spirit points | Spirit Points Google Sheet (matrix: col A = class, each next column = an event) | Home |
+| Spirit points | The **Spirit Points** tab of the shared Events sheet (matrix: col A = class, each next column = an event) | Home |
 | Latest News (written posts) | News Google Sheet (`title`, `date`, `blurb`, optional `type`, `link`, `pinned`) | Home |
 | Announcements | Morning-announcements Sheet (one tab per month, weekly Wed/Fri grid) | Home (Morning Announcements) |
 | Upcoming Events + Sports | Shared "Firebird Hub Events (26-27)" Sheet (same one the app reads) | Home (Upcoming Events + Latest News) |
@@ -32,7 +32,7 @@ and the site updates on its own, usually within a few minutes. No redeploy neede
 Rules that make the Sheets work:
 
 - Row 1 is the column headers. Blank rows are ignored.
-- Share every sheet as "Anyone with the link, Viewer." The site reads it as CSV, no key.
+- **Never turn on link sharing for the Events sheet ("Firebird Hub & Website — Events").** It holds private votes and contact messages, and the site reads its public tabs through a script. The other connected sheets (Morning Announcements, Official Clubs List) must stay "Anyone with the link, Viewer."
 - `active` column (Court/Elections): blank or `TRUE` shows the row, `FALSE` hides it. To close a
   cycle, set every row to `FALSE`. Do not delete rows, that is your archive.
 - Edits appear on the site within about 1 to 5 minutes (short CDN cache), not instantly. A hard

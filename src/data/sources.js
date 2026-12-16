@@ -72,7 +72,7 @@ export const sheets = {
 // Leave either as null until deployed: the page falls back to the court / off state.
 // ─────────────────────────────────────────────────────────────────────────────
 // Public OAuth Web client ID for "Sign in with Google" on the Homecoming Court page (GCP project
-// "Fremont ASB Website", ASB Gmail). Public by design; the client SECRET is never used anywhere.
+// "Fremont ASB Website"). Public by design; the client SECRET is never used anywhere.
 export const googleClientId = '276898272987-f2qepltpkfs8um36rh6qpeesfk1u5i57.apps.googleusercontent.com'
 
 // Homecoming Court nominations close at this exact moment (Pacific time, -07:00 = PDT). The page,
@@ -89,8 +89,8 @@ export const homecomingNominationsClosesLabel = 'Tuesday, September 29'
 export const homecomingNominationsApi = 'https://script.google.com/macros/s/AKfycbzsmEwf-2QJmrMuDh47HS4YyfNU1ow6EJlapGgBxY471Nnnxhm42O3Jn_C6MfeJbqTP/exec'
 
 // BACKUP only. Students nominate on the site itself (Sign in with Google -> api/nominate.js -> the
-// Apps Script above). This Google Form is the "Trouble signing in?" fallback link: a Google Form owned by the school account
-// (amehta251@student.fuhsd.org), restricted to "Anyone in Fremont Union High School District", collecting
+// Apps Script above). This Google Form is the "Trouble signing in?" fallback link: a Google Form owned by a student's
+// school account (it can disappear when they graduate, so make a new one if this is ever needed), restricted to "Anyone in Fremont Union High School District", collecting
 // VERIFIED emails, limited to 1 response per account, with response editing on (resubmit = edit, so only one
 // set counts). FUHSD blocks student accounts from authorizing Apps Script / OAuth apps, so a first-party Google
 // Form is the only way to get Google-verified identity; tally from the Form's responses, not the Sheet tabs.
