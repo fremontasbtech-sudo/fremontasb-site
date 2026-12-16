@@ -247,7 +247,8 @@ records against what that screen asks for and fix them to match. Do not remove t
 
 The Mac's git is signed in to a different GitHub account that has read but not write access, so a
 plain `git push` can 403. This repo is set up to push as `fremontasbtech-sudo` automatically via a
-stored credential, so a normal `git push` works. If it ever 403s again, the stored token expired;
+stored credential, so a normal `git push` works. Commits are authored as `fremontasbtech-sudo`
+too (repo-local `user.name` and `user.email`). If it ever 403s again, the stored token expired;
 create a new classic token with the `repo` scope and re-store it.
 
 ### Handoff checklist for each new tech lead
