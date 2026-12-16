@@ -84,7 +84,9 @@ export const homecomingNominationsClosesAt = '2026-09-29T00:00:00-07:00' // CLOS
 // Nominations were closed by hand just after midnight at the end of Tuesday, September 29 (commit 0183ec3).
 export const homecomingNominationsClosesLabel = 'Tuesday, September 29'
 
-export const homecomingNominationsApi = 'https://script.google.com/macros/s/AKfycbyGZ8M4yXzqgyx6985ITpaS9fBkPM89ro-98zc2oTwMWg0ntWHVGu1Bn6-mSz8qxmSlpA/exec'
+// Owned by the ASB Tech Google account since 2026-12-15 (project "ASB website backend"). It reads and writes the
+// private Events sheet for events, sports, spirit points, the contact form and nominations.
+export const homecomingNominationsApi = 'https://script.google.com/macros/s/AKfycbzsmEwf-2QJmrMuDh47HS4YyfNU1ow6EJlapGgBxY471Nnnxhm42O3Jn_C6MfeJbqTP/exec'
 
 // BACKUP only. Students nominate on the site itself (Sign in with Google -> api/nominate.js -> the
 // Apps Script above). This Google Form is the "Trouble signing in?" fallback link: a Google Form owned by the school account
