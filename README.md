@@ -155,6 +155,7 @@ are always reasonable.
 | `GEMINI_API_KEY` | announcement + album titles | Google AI Studio key made on the ASB Gmail. Optional; without it the site uses the heuristic. `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` also work. |
 | `SITE_GEMINI_API_KEY` | announcement + album titles | Optional. Used instead of `GEMINI_API_KEY` when set. Make it in a separate Google Cloud project so the website never uses up the quota the app's Ask Felipe needs. |
 | `FLICKR_API_KEY` | Photos | Read-only, non-commercial Flickr key. A default is baked into `api/_flickr.js`, so this is only an override. |
+| `CONTACT_KEY` | Contact form | A long random value, the same as the Apps Script's `CONTACT_KEY` script property. Set and redeploy Vercel first, then add the script property. Proves messages came through the site, so its rate limit can't be skipped. |
 | `VITE_GA_MEASUREMENT_ID` | Google Analytics (browser) | The GA4 measurement ID, `G-…`. See **Analytics** below. |
 
 Keys are read server-side only and never ship to the browser. Never commit a key. (`VITE_GA_MEASUREMENT_ID` is the
@@ -198,7 +199,7 @@ npm run dev        # http://localhost:5173
 npm run build      # production build in dist/
 ```
 
-Requirements: Node 18+ (built on Node 22). To exercise the live feeds/titles in dev, create a
+Requirements: Node 20.19+ or 22.12+. To exercise the live feeds/titles in dev, create a
 `.env` file with `FLICKR_API_KEY=...` and, optionally, `GEMINI_API_KEY=...`. Dev mode shows small
 gray "dev only" hints; they are stripped from production builds and visitors never see them.
 

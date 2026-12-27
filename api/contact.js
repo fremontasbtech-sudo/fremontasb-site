@@ -3,7 +3,8 @@
 // The Contact page form. No sign-in (parents and staff use it too), so this checks the
 // fields, quietly drops obvious bots, and forwards the message to the Apps Script, which
 // appends one row to the private "Contact" tab of the Events spreadsheet. The script
-// re-checks everything and rate-limits by email and IP.
+// re-checks everything and rate-limits by email and IP. CONTACT_KEY (env var, same value as the
+// script property) tells the script the message, and its IP, came from here.
 //
 // Body: { name, email, message, website (honeypot, must be empty), elapsed (ms the form was open) }
 //
@@ -74,7 +75,7 @@ export default async function handler(req, res) {
     const r = await fetch(homecomingNominationsApi, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'contact', name: v.name, email: v.email, message: v.message, ip }),
+      body: JSON.stringify({ action: 'contact', name: v.name, email: v.email, message: v.message, ip, key: process.env.CONTACT_KEY || undefined }),
       redirect: 'follow',
       signal: ctrl.signal,
     })
@@ -92,6 +93,11 @@ export default async function handler(req, res) {
   // An older script version doesn't know 'contact' and asks for a sign-in instead.
   if (out.error === 'signin' || out.error === 'bad-action') {
     return res.status(503).json({ ok: false, error: 'not-configured', message: 'The contact form isn\u2019t connected yet.' })
+  }
+  // CONTACT_KEY is missing here or differs from the script property.
+  if (out.error === 'forbidden') {
+    console.error('[contact] the Apps Script rejected CONTACT_KEY')
+    return res.status(502).json({ ok: false, error: 'busy', message: 'Couldn\u2019t send right now. Please try again in a moment.' })
   }
   const status = out.error === 'invalid' ? 400 : out.error === 'rate' ? 429 : 502
   return res.status(status).json({ ok: false, error: out.error || 'busy', message: out.message || 'Couldn\u2019t send right now. Please try again in a moment.' })

@@ -87,8 +87,10 @@ function moveNominationsBack_() {
 var ALLOWED_DOMAINS_ = ['student.fuhsd.org', 'fuhsd.org'];
 var MAX_NOMINEES_ = 4;
 var MAX_NAME_LEN_ = 60;
-// Nominations close at this exact moment no matter what the Config tab says: Wed Sep 30 2026, 12:00 PM PDT.
-var CLOSES_AT_ = Date.parse('2026-09-30T12:00:00-07:00');
+// Nominations close at this exact moment no matter what the Config tab says. Keep it equal to
+// homecomingNominationsClosesAt in the site's sources.js, and redeploy a new version after changing it:
+// this script accepts posts directly, so closing only the site does not close nominations.
+var CLOSES_AT_ = Date.parse('2026-09-29T00:00:00-07:00');
 
 // ---------------------------------------------------------------------
 // Config
@@ -192,10 +194,18 @@ function publicTabCsv_(tab) {
   var hit = cache.get(key);
   if (hit != null) return hit;
   var csv = '';
+  // The tab must exist under exactly this name. Asked for a name it can't find, gviz answers with the
+  // spreadsheet's FIRST tab instead of an error, so a renamed or deleted public tab could publish a
+  // private one. Look the tab up here and ask gviz for its id.
+  var ss, sh;
+  try {
+    ss = book_();
+    sh = ss.getSheetByName(tab);
+  } catch (err0) { return ''; }
+  if (!sh) return '';
   // Same CSV the site used to get from the public link (gviz), fetched with the owner's access.
   try {
-    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID_ + '/gviz/tq?tqx=out:csv&sheet=' +
-      encodeURIComponent(tab);
+    var url = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID_ + '/gviz/tq?tqx=out:csv&gid=' + sh.getSheetId();
     var r = UrlFetchApp.fetch(url, { muteHttpExceptions: true, followRedirects: true,
       headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } });
     var body = r.getContentText();
@@ -204,9 +214,6 @@ function publicTabCsv_(tab) {
   // Fallback: build the CSV from the tab itself (dates as YYYY-MM-DD).
   if (!csv) {
     try {
-      var ss = book_();
-      var sh = ss.getSheetByName(tab);
-      if (!sh) return '';
       var range = sh.getDataRange();
       var vals = range.getValues(), shown = range.getDisplayValues();
       var tz = ss.getSpreadsheetTimeZone();
@@ -545,7 +552,11 @@ function submitFor_(id, nominees) {
 // ---------------------------------------------------------------------
 // Contact form (fremontasb.org/contact)
 // ---------------------------------------------------------------------
-// api/contact.js validates first and forwards { action:'contact', name, email, message, ip }.
+// api/contact.js validates first and forwards { action:'contact', name, email, message, ip, key }.
+// This URL is public, so a direct post could invent a new email and IP each time and skip the rate
+// limit. `key` proves the message came through the site: set the same long random value as the script
+// property CONTACT_KEY and the Vercel env var CONTACT_KEY (Vercel first, then here). Until the script
+// property is set, the check is off.
 // Each message is one new row in the private "Contact" tab of the Events spreadsheet (created
 // on first use). That tab is NOT in PUBLIC_TABS_, so only people the sheet is shared with can read it.
 var CONTACT_TAB_ = 'Contact';
@@ -577,7 +588,15 @@ function contactRateOk_(key) {
   return true;
 }
 
+function contactKeyOk_(key) {
+  var want = PropertiesService.getScriptProperties().getProperty('CONTACT_KEY');
+  return !want || (typeof key === 'string' && key === want);
+}
+
 function contactSubmit_(body) {
+  if (!contactKeyOk_(body.key)) {
+    return { ok: false, error: 'forbidden', message: 'Please use the form at fremontasb.org/contact.' };
+  }
   var name = contactClean_(body.name, CONTACT_LIMITS_.name, false);
   var email = contactClean_(body.email, CONTACT_LIMITS_.email, false);
   var message = contactClean_(body.message, CONTACT_LIMITS_.message, true);

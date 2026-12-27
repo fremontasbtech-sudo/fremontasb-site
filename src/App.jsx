@@ -37,6 +37,6 @@ const router = createBrowserRouter([
       { path: '*', element: <NotFound />, handle: { title: 'Page not found', notFound: true } },
     ],
   },
-], { future: { v7_relativeSplatPath: true } })
+])
 
 export default router

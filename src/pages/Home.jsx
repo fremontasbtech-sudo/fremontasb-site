@@ -333,6 +333,9 @@ function TypeBadge({ type }) {
 // shows, except pinned announcements. A one-off cleanup, not a standing age limit.
 const NEWS_HIDE_BEFORE = new Date(2026, 9, 31) // Oct 31 2026
 
+// A sheet cell can hold anything, so only web links and site paths become links (never javascript:).
+const safeHref = (v) => (/^(https?:\/\/|\/(?!\/))\S+$/i.test(String(v || '').trim()) ? String(v).trim() : null)
+
 /**
  * Latest News feed - blends, freshest first:
  *  - Written announcements from the news Google Sheet, but ONLY when one is connected
@@ -348,7 +351,7 @@ function buildNews(newsRows, source, videos, albums, eventsRecent = [], curatedE
         type: n.type && String(n.type).trim() ? String(n.type).trim() : 'Announcement',
         title: n.title,
         blurb: n.blurb || '',
-        href: n.link || n.href || null,
+        href: safeHref(n.link || n.href),
         when: parseDate(n.date),
         pinned: isTrue(n.pinned),
       }))
