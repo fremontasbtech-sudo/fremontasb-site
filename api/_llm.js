@@ -27,6 +27,8 @@ const TTL_SECONDS = 7 * 24 * 3600
 const CACHE_TAG = 'site-llm-titles'
 const QUOTA_TAG = 'site-llm-quota'
 
+// Returned publicly by the /api routes (titleError), so it holds status codes only. The provider's own
+// error text can name the account or project and goes to the server log instead.
 let lastError = ''
 export function llmError() { return lastError }
 
@@ -159,7 +161,10 @@ async function callLLM(texts, instruction) {
       body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 4096, thinking: { type: 'disabled' },
         messages: [{ role: 'user', content: instruction + '\n\nItems:\n' + payload }] }),
     }, 12000)
-    if (!r.ok) throw new Error('anthropic ' + r.status + ' ' + (await r.text()).slice(0, 100))
+    if (!r.ok) {
+      console.error('[llm] anthropic', r.status, (await r.text().catch(() => '')).slice(0, 300))
+      throw new Error('anthropic ' + r.status)
+    }
     const msg = await r.json()
     if (msg.stop_reason === 'refusal') throw new Error('anthropic refusal')
     content = (msg.content || []).find((b) => b.type === 'text')?.text
@@ -201,7 +206,8 @@ async function callLLM(texts, instruction) {
         } catch (e) { diag.push(model + ':timeout'); break }
         if (r.ok) { ok = r; break outer }
         const text = await r.text().catch(() => '')
-        diag.push(model + ':' + r.status + ' ' + text.slice(0, 100))
+        console.error('[llm]', model, r.status, text.slice(0, 300))
+        diag.push(model + ':' + r.status)
         const backoff = quotaBackoff(r.status, text)
         if (backoff) {
           await rememberQuota(fp, backoff)
