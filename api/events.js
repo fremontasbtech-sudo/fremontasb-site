@@ -11,8 +11,7 @@ import { eventsSheet } from '../src/data/sources.js'
 // at the edge for a day whenever a refresh fails (503 below), so visitors never get a broken or
 // half-empty list.
 const GOOD = 's-maxage=120, stale-while-revalidate=3600, stale-if-error=86400'
-// Built from a remembered tab or without the athletics scores: cache it only briefly, so the
-// complete copy replaces it soon.
+// Built from a remembered tab: cache it only briefly, so the fresh copy replaces it soon.
 const DEGRADED = 's-maxage=30, stale-while-revalidate=60, stale-if-error=86400'
 
 export default async function handler(req, res) {
@@ -28,7 +27,7 @@ export default async function handler(req, res) {
       return res.status(503).json({ events: [], games: [], health })
     }
     if ((events && events.length) || (games && games.length)) {
-      res.setHeader('Cache-Control', health.stale.length || health.scores === 'none' ? DEGRADED : GOOD)
+      res.setHeader('Cache-Control', health.stale.length ? DEGRADED : GOOD)
     } else {
       // Never cache an empty result — a transient sheet hiccup must not pin viewers to nothing.
       res.setHeader('Cache-Control', 'no-store')

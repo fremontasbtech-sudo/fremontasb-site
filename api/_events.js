@@ -174,65 +174,20 @@ function parseGames(rows) {
   return out
 }
 
-// The FHS athletics results feed (same source the app's schedule widget uses). It carries
-// the real final scores, which the Sports tab's score column often lacks. We merge them in
-// by matching sport + date + level + opponent, so a game's score appears on the site as
-// soon as athletics posts it — no dependence on the sheet's score column being filled.
-const ATHLETICS_RESULTS = 'https://script.google.com/macros/s/AKfycby_2RTRuFEiIRdoNQtzbuUQzSGCGJ3G_p7CxNrqcqOcQiPk268kXu63uLf21GIT5RfQ/exec?view=results'
-const normOpp = (v) => clean(v).toLowerCase().replace(/^(vs\.?|at)\s+/, '').trim()
-const gkey = (sport, date, level, opp) => [clean(sport).toLowerCase(), clean(date), clean(level).toLowerCase(), normOpp(opp)].join('|')
-
-// The feed is slow (4 to 7 s for about 170 KB), so its parsed scores are kept on this instance
-// for 10 minutes and reused; a refresh then costs only the two tab reads. A slow or failed feed
-// falls back to the last good scores, so a response that gets cached never quietly loses them.
-const SCORES_TTL_MS = 10 * 60 * 1000
-let scoresMemo = null // { at, map }
-async function fetchScores() {
-  if (scoresMemo && Date.now() - scoresMemo.at < SCORES_TTL_MS) return { map: scoresMemo.map, source: 'memo' }
-  try {
-    const d = await withTimeout(8000, async (signal) => {
-      const r = await fetch(ATHLETICS_RESULTS, { signal, headers: { 'User-Agent': 'Mozilla/5.0 fremontasb' } })
-      if (!r.ok) throw new Error(`feed http ${r.status}`)
-      return r.json()
-    })
-    const m = new Map()
-    for (const p of d.programs || []) {
-      for (const g of p.results || []) {
-        if (!g || g.noScore) continue
-        const sc = clean(g.score)
-        if (!sc || /scrimmage|no score|tbd/i.test(sc)) continue
-        m.set(gkey(g.sport, g.date, g.level, g.opponent || g.matchup), sc)
-      }
-    }
-    if (!m.size) throw new Error('feed had no scores')
-    scoresMemo = { at: Date.now(), map: m }
-    return { map: m, source: 'live' }
-  } catch {
-    return scoresMemo ? { map: scoresMemo.map, source: 'memo' } : { map: new Map(), source: 'none' }
-  }
-}
-
 // Returns { events, games, health }. health.failed lists tabs with no data at all (events.js
-// then refuses to answer with a partial list), health.stale the tabs served from this
-// instance's last good read, and health.scores where the athletics scores came from
-// ('live', 'memo', or 'none' when the feed is down and nothing is remembered).
+// then refuses to answer with a partial list), and health.stale the tabs served from this
+// instance's last good read. Scores come from the Sports tab only: SportsSync.gs (App repo)
+// fills it from every team's own sheet within minutes, and keeps a score once it is in.
 export async function fetchEvents(sheetUrl) {
   const id = idOf(sheetUrl)
-  if (!id) return { events: [], games: [], health: { failed: [], stale: [], scores: 'none' } }
+  if (!id) return { events: [], games: [], health: { failed: [], stale: [] } }
   // The sheet is private now: read its public tabs through the Apps Script (runs as the owner).
-  const [ev, sp, scores] = await Promise.all([readTab('Events'), readTab('Sports'), fetchScores()])
+  const [ev, sp] = await Promise.all([readTab('Events'), readTab('Sports')])
   const games = parseGames(sp.rows)
-  // Scores from the athletics feed. An exact sport|date|level|opponent match wins over the
-  // sheet's score column, which can carry the other level's score from the same day.
-  for (const g of games) {
-    const sc = scores.map.get(gkey(g.sport, g.date, g.level, g.opponent))
-    if (sc) { g.score = sc; g.section = 'result' } // a scored game is a finished game
-  }
   const tabs = { Events: ev, Sports: sp }
   const health = {
     failed: Object.keys(tabs).filter((t) => tabs[t].state === 'failed'),
     stale: Object.keys(tabs).filter((t) => tabs[t].state === 'stale'),
-    scores: scores.source,
   }
   return { events: parseEvents(ev.rows), games, health }
 }
